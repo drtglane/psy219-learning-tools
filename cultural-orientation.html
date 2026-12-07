@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discovering Your Cultural Orientation | PSY 219</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f4f6f9;color:#25354a;font:1.0625rem/1.6 system-ui,sans-serif} header{background:#17365d;color:white;padding:2rem max(1rem,calc((100% - 52rem)/2))} h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.2;margin:.5rem 0} h2,h3{color:#17365d;line-height:1.3} header p{margin:.25rem 0} main,footer{max-width:54rem;margin:auto;padding:1rem} section,fieldset{background:white;border:1px solid #aab8c8;border-radius:.75rem;padding:1.25rem;margin:1rem 0;min-width:0} fieldset{padding-top:.75rem} legend{font-weight:650;color:#17365d;padding:.25rem;max-width:100%;overflow-wrap:anywhere} .num{color:#92400e;font-size:.9rem;display:block} label.option{display:flex;gap:.75rem;align-items:center;min-height:44px;padding:.5rem .75rem;margin:.35rem 0;border:1px solid #aab8c8;border-radius:.45rem;cursor:pointer} label.option:has(input:checked){background:#eaf1fa;border:2px solid #17365d;padding:calc(.5rem - 1px) calc(.75rem - 1px)} input[type=radio]{width:1.25rem;height:1.25rem;flex:none;accent-color:#17365d} :focus-visible{outline:3px solid #92400e;outline-offset:3px} button{font:inherit;font-weight:650;min-height:44px;padding:.75rem 1.2rem;border:2px solid #17365d;border-radius:.45rem;background:#17365d;color:white;cursor:pointer} button.secondary{background:white;color:#17365d} .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:1rem 0} progress{width:100%;height:1rem;accent-color:#17365d} .note{border-left:4px solid #b45309;padding-left:1rem} .error{color:#9f1239;font-weight:650} fieldset.missing{border:2px solid #9f1239} .track{height:1.2rem;background:#e2e8f0;border:1px solid #8291a5;border-radius:.25rem;overflow:hidden} .bar{height:100%;background:#17365d} .score{font-weight:700} .scale{display:flex;justify-content:space-between;font-size:.875rem} .skip{position:absolute;left:1rem;top:-10rem;background:white;color:#17365d;padding:.6rem;z-index:2} .skip:focus{top:1rem} [hidden]{display:none!important} @media(max-width:400px){section,fieldset{padding:.85rem} main{padding:.75rem}} @media(forced-colors:active){.bar{background:Highlight}.track{border:1px solid CanvasText}} 
+</style>
+</head><body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><p>PSY 219 | CROSS-CULTURAL PSYCHOLOGY</p><h1>Discovering Your Cultural Orientation</h1><p>Interactive Learning Activity</p></header>
+<main id="main">
+<section aria-labelledby="intro"><h2 id="intro">Explore your cultural tendencies</h2><p>Reflect on your personal values, preferences, and relationships by responding to 16 statements. Choose the response that best reflects your current views. There are no right or wrong answers.</p><p>Approximately 5 minutes, with no time limit. Answer every statement before viewing your results.</p><p class="note"><strong>Privacy:</strong> This activity calculates scores in your browser. It does not submit or permanently store your responses. No account is required.</p><p>This is an original instructional self-assessment, not a scientifically validated psychological instrument.</p></section>
+<noscript><p>JavaScript is required for automatic scoring. Contact your instructor for an accessible alternative.</p></noscript>
+<form id="assessment" novalidate>
+<section aria-labelledby="progress-title"><h2 id="progress-title">Assessment progress</h2><p id="count" role="status" aria-atomic="true">0 of 16 completed</p><progress id="progress" value="0" max="16" aria-labelledby="progress-title"></progress></section>
+<div id="questions"></div>
+<p id="error" class="error" role="alert" hidden></p>
+<div class="actions"><button type="submit">View my results</button><button type="button" class="secondary" id="reset">Reset assessment</button></div>
+</form>
+<section id="results" hidden aria-labelledby="results-title"><h2 id="results-title" tabindex="-1">Your Cultural Orientation Profile</h2><p>Each score is the average of four responses, ranging from 1.00 (strongly disagree) to 5.00 (strongly agree). Longer bars indicate greater agreement with the statements for that orientation.</p><div id="scores"></div><h3>Understanding your results</h3><p id="comparison"></p><p>These scores describe your responses at this moment, not fixed personality categories. You may identify with several orientations, and your tendencies may differ across situations or change over time. No orientation is inherently better than another. Small score differences should not be treated as meaningful psychological distinctions.</p><p>Reflect on how your values may differ across school, work, family, and community settings. Return to Canvas to complete your separate graded analysis.</p><button type="button" class="secondary" id="retake">Reset and retake</button></section>
+</main><footer><p>PSY 219 • Cross-Cultural Psychology<br>Conceptual foundation: course handout, <em>Individualism and Collectivism</em>, drawing on Triandis (1995).</p></footer>
+<script>
+'use strict';
+const items = [
+['HI','I prefer to make my own decisions without seeking approval from others.'],
+['HC','I find satisfaction in working with others toward shared goals.'],
+['VI','Outperforming others motivates me to work harder.'],
+['VC','I am willing to set aside personal preferences to fulfill important family or group responsibilities.'],
+['HC','I value relationships in which people support one another as equals.'],
+['HI','Expressing my individuality is important to me.'],
+['VC','I believe that senior members of a family or group should have greater influence over important decisions.'],
+['VI','Achieving a higher social or professional status is important to me.'],
+['HI','I value personal accomplishments without needing to outperform others.'],
+['VC','Fulfilling my obligations to my family or group takes priority over pursuing certain personal goals.'],
+['HC','When working in a group, I prefer everyone to have an equal voice in decisions.'],
+['VI','I feel particularly accomplished when my performance exceeds that of others.'],
+['VC','I consider respecting established authority within my group an important responsibility.'],
+['HI','I prefer relationships in which people maintain their independence and treat one another as equals.'],
+['VI','I am motivated to achieve personal success that distinguishes me from my peers.'],
+['HC','I consider the well-being of the groups to which I belong when making decisions.']];
+const orientations = {
+HI:['Horizontal individualism','Values personal autonomy and uniqueness while emphasizing equal social standing rather than competition for higher status.'],
+VI:['Vertical individualism','Values personal achievement and independence, with an emphasis on competition, distinction, and status.'],
+HC:['Horizontal collectivism','Values interdependence, cooperation, shared goals, and relatively equal participation within groups.'],
+VC:['Vertical collectivism','Values interdependence, group obligations, and respect for established authority or hierarchy within groups.']};
+const options=['Strongly disagree','Disagree','Neither agree nor disagree','Agree','Strongly agree'];
+const form=document.getElementById('assessment'), questions=document.getElementById('questions'), results=document.getElementById('results'), error=document.getElementById('error');
+const fields=items.map((item,i)=>{const field=document.createElement('fieldset');const legend=document.createElement('legend');const num=document.createElement('span');num.className='num';num.textContent=`Statement ${i+1} of 16`;legend.append(num,document.createTextNode(item[1]));field.append(legend);options.forEach((option,j)=>{const label=document.createElement('label');label.className='option';const radio=document.createElement('input');radio.type='radio';radio.name=`q${i}`;radio.value=String(j+1);radio.required=true;radio.autocomplete='off';label.append(radio,document.createTextNode(`${j+1}. ${option}`));field.append(label)});questions.append(field);return field});
+function answers(){return fields.map(f=>Number(f.querySelector('input:checked')?.value||0))}
+function calculate(values){const sums={HI:0,VI:0,HC:0,VC:0};if(values.length!==items.length||values.some(v=>!Number.isInteger(v)||v<1||v>5))throw new Error('Incomplete responses');items.forEach(([key],i)=>sums[key]+=values[i]);return Object.fromEntries(Object.entries(sums).map(([k,v])=>[k,v/4]))}
+function update(){const values=answers(),n=values.filter(Boolean).length;document.getElementById('count').textContent=`${n} of 16 completed`;document.getElementById('progress').value=n;fields.forEach((f,i)=>{if(values[i]){f.classList.remove('missing');f.removeAttribute('aria-describedby')}});if(!error.hidden){const missing=values.flatMap((v,i)=>v?[]:[i+1]);error.hidden=!missing.length;error.textContent=missing.length?`Please answer statements ${missing.join(', ')} before viewing results.`:''}results.hidden=true;document.getElementById('scores').replaceChildren();document.getElementById('comparison').textContent=''}
+form.addEventListener('change',update);
+form.addEventListener('submit',e=>{e.preventDefault();const values=answers(),missing=values.flatMap((v,i)=>v?[]:[i]);if(missing.length){error.hidden=false;error.textContent=`Please answer statements ${missing.map(i=>i+1).join(', ')} before viewing results.`;missing.forEach(i=>{fields[i].classList.add('missing');fields[i].setAttribute('aria-describedby','error')});fields[missing[0]].querySelector('input').focus();return}error.hidden=true;const scores=calculate(values),container=document.getElementById('scores');container.replaceChildren();Object.entries(orientations).forEach(([key,[name,description]])=>{const block=document.createElement('div');const heading=document.createElement('h3');heading.textContent=name;const score=document.createElement('p');score.className='score';score.textContent=`${scores[key].toFixed(2)} out of 5.00`;const track=document.createElement('div');track.className='track';track.setAttribute('aria-hidden','true');const bar=document.createElement('div');bar.className='bar';bar.style.width=`${scores[key]/5*100}%`;track.append(bar);const scale=document.createElement('div');scale.className='scale';scale.setAttribute('aria-hidden','true');for(let i=0;i<=5;i++){const s=document.createElement('span');s.textContent=i;scale.append(s)}const desc=document.createElement('p');desc.textContent=description;block.append(heading,score,track,scale,desc);container.append(block)});const max=Math.max(...Object.values(scores)),top=Object.keys(scores).filter(k=>scores[k]===max).map(k=>orientations[k][0]);document.getElementById('comparison').textContent=top.length===4?'All four scores are equal in your responses.':`Your highest average ${top.length===1?'score is for':'scores are tied for'} ${top.join(' and ')}. This is a descriptive comparison of your responses, not a classification.`;results.hidden=false;document.getElementById('results-title').focus()});
+function reset(){form.reset();fields.forEach(f=>{f.classList.remove('missing');f.removeAttribute('aria-describedby')});error.hidden=true;error.textContent='';update();fields[0].querySelector('input').focus()}
+document.getElementById('reset').addEventListener('click',reset);document.getElementById('retake').addEventListener('click',reset);form.reset();update();
+</script></body></html>
